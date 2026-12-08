@@ -20,11 +20,11 @@ class IntrospectionProcessorPlugin extends AbstractPlugin implements LogProcesso
     /**
      * @api
      *
-     * @param array $data
+     * @param \Monolog\LogRecord|array $data
      *
-     * @return array
+     * @return \Monolog\LogRecord|array
      */
-    public function __invoke(array $data): array
+    public function __invoke($data)
     {
         return $this->getFactory()->createIntrospectionProcessor()->__invoke($data);
     }

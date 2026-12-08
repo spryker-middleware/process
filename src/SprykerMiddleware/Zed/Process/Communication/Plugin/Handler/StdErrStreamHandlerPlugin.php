@@ -39,11 +39,11 @@ class StdErrStreamHandlerPlugin extends AbstractPlugin implements MiddlewareLogH
     /**
      * @api
      *
-     * @param array $record
+     * @param \Monolog\LogRecord|array $record
      *
      * @return bool
      */
-    public function isHandling(array $record): bool
+    public function isHandling($record): bool
     {
         return $this->getHandler()->isHandling($record);
     }
@@ -51,11 +51,11 @@ class StdErrStreamHandlerPlugin extends AbstractPlugin implements MiddlewareLogH
     /**
      * @api
      *
-     * @param array $record
+     * @param \Monolog\LogRecord|array $record
      *
      * @return bool
      */
-    public function handle(array $record): bool
+    public function handle($record): bool
     {
         return $this->getHandler()->handle($record);
     }

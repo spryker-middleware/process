@@ -168,9 +168,9 @@ class ProcessConsole extends Console
      * @param \Symfony\Component\Console\Input\InputInterface $input
      * @param \Symfony\Component\Console\Output\OutputInterface $output
      *
-     * @return int|null
+     * @return int
      */
-    protected function execute(InputInterface $input, OutputInterface $output): ?int
+    protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $processSettingsTransfer = $this->processArgs($input, $output);
         if ($this->hasError()) {
@@ -199,6 +199,10 @@ class ProcessConsole extends Console
         $logLevel = $input->getOption(static::OPTION_LOG_LEVEL);
         if ($logLevel) {
             $verboseLevel = Logger::toMonologLevel($logLevel);
+            // Monolog 3 returns a \Monolog\Level enum, Monolog 1/2 return int.
+            if (is_object($verboseLevel)) {
+                $verboseLevel = $verboseLevel->value;
+            }
             $processSettingsTransfer->getLoggerConfig()->setVerboseLevel($verboseLevel);
             return;
         }
